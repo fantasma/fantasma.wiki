@@ -1,16 +1,28 @@
 work in progress
 
+## Description
 Let's say you're making a simple puzzle game whose solution has no concept of timesteps.
 
 The goal of the puzzle is given as a boolean formula over a sprite's variables.
+Well actually they would be constants because timesteps aren't necessary.
 
-The player must provide values for those variables.
+The player must provide values for these constants to satisfy the goal.
+This mechanism is the same as how a game controllers input would be used, but it's a constant rather than a variable.
 
-Questions:
+## Encoding
+
+Todo: Relevant protobuf schema and example in json.
+
+## Notes
+
 * What does the player fill in?
   * NO: Direct sprite code that sets the variables?
-    * Sprites shouldn't have half ownership between host and player.
-  * Option: Inherited sprite code?
-  * MAYBE Option: The goal variables directly?
-    * Should goals be able to reference player inputs directly?
-  * Option: A neighboring sprite.
+    * Player-coded sprites are outside the scope of this MVP.
+    * We may want to forbid partially-defined player-coded sprites..
+  * YES: The goal variables directly?
+    * It's the only way to keep MVP simple.
+    * Definitely has other uses after MVP.
+* What to call the player-defined constants?
+  * YES: Daemon constants.
+    * The human plays the role of a daemon in this world.
+
