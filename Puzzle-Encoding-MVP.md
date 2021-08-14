@@ -13,6 +13,29 @@ This mechanism is the same as how a game controllers input would be used, but it
 
 Todo: Relevant protobuf schema and example in json.
 
+Pseudocode:
+
+```
+constant M = 5;
+sprite Everything {
+  daemon constant x Boolean[]{.#=M};
+}
+
+init {
+  new Everything;
+}
+
+invariant {
+  assert(Everything.# == 1);
+}
+
+goal {
+  let x = Everything[0].x;
+  assert(x[0] || x[1] || !x[2]);
+  assert(!x[1] || x[2] || !x[3]);
+}
+```
+
 ## Notes
 
 * What does the player fill in?
